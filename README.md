@@ -75,10 +75,20 @@ node dist/apps/api/main.js
 
 ### Run Tests
 
-**Test Backend:**
+**Test Backend (API):**
 ```sh
 npx nx test api
 ```
+Runs E2E tests for the NestJS API using Jest and Supertest. Tests include:
+- HTTP endpoint verification
+- Request/response validation
+- Full application context testing
+
+**Test Backend with Coverage:**
+```sh
+npx nx test api --configuration=ci
+```
+Runs tests with code coverage report in `coverage/apps/api/`
 
 **Test Frontend:**
 ```sh
