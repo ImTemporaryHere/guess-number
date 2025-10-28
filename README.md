@@ -1,10 +1,140 @@
-# Workspace
+# Guess Number - Nx Monorepo
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+Nx monorepo with NestJS backend and React frontend.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+## Project Structure
+
+```
+guess-number/
+├── apps/
+│   ├── api/          # NestJS backend
+│   ├── api-e2e/      # API E2E tests
+│   ├── client/       # React frontend (Vite)
+│   └── client-e2e/   # Frontend E2E tests (Playwright)
+```
+
+## Quick Start
+
+### Install Dependencies
+
+```sh
+npm install
+```
+
+### Run Applications in Development Mode
+
+**Start Backend (NestJS):**
+```sh
+npx nx serve api
+```
+- Runs on http://localhost:3000/api
+- Swagger docs on http://localhost:3000/api/docs
+- Hot reload enabled
+- Debug mode on port 9229
+
+**Start Frontend (React):**
+```sh
+npx nx serve client
+```
+- Runs on http://localhost:4200
+- Hot reload enabled (Vite HMR)
+- Dev server with fast refresh
+
+**Run Both Apps in Parallel (Recommended for Development):**
+```sh
+npx nx run-many --target=serve --projects=api,client --parallel
+```
+This command starts both backend and frontend simultaneously in watch mode.
+
+### Build Applications for Production
+
+**Build Backend:**
+```sh
+npx nx build api
+```
+Output: `dist/apps/api/`
+
+**Build Frontend:**
+```sh
+npx nx build client
+```
+Output: `dist/apps/client/`
+
+**Build All:**
+```sh
+npx nx run-many --target=build --all
+```
+
+**Run Production Build:**
+```sh
+# After building
+node dist/apps/api/main.js
+```
+
+### Run Tests
+
+**Test Backend:**
+```sh
+npx nx test api
+```
+
+**Test Frontend:**
+```sh
+npx nx test client
+```
+
+**Run All Tests:**
+```sh
+npx nx run-many --target=test --all
+```
+
+### E2E Tests
+
+**Backend E2E:**
+```sh
+npx nx e2e api-e2e
+```
+
+**Frontend E2E:**
+```sh
+npx nx e2e client-e2e
+```
+
+## Development Workflow
+
+### RTK Query Code Generation
+
+The frontend uses RTK Query with automatic code generation from the backend's Swagger API.
+
+**Regenerate API Client (after backend API changes):**
+```sh
+npm run generate-api
+```
+
+Or manually:
+```sh
+cd apps/client
+npx @rtk-query/codegen-openapi rtk-query-codegen.config.js
+```
+
+This generates TypeScript types and hooks in `apps/client/src/store/api.ts` based on your Swagger documentation.
+
+**Note:** Make sure the backend is running before generating the API client.
+
+## Tech Stack
+
+- **Backend:** NestJS, TypeScript, Webpack, Swagger, class-validator
+- **Frontend:** React 19, TypeScript, Vite, Redux Toolkit, RTK Query
+- **Monorepo:** Nx 22
+- **Testing:** Jest, Playwright
+
+---
+
+## Nx Workspace Information
+
+[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created.
 
 ## Run tasks
 
