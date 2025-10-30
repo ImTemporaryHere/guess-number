@@ -25,6 +25,16 @@ export abstract class EntityRepository<
     );
   }
 
+  /**
+   * Update an existing entity in db
+   * @param entity - The entity to update
+   */
+  async update(entity: TEntity): Promise<void> {
+    await this.entityRepo.save(
+      this.entitySchemaFactory.create(entity) as TSchema
+    );
+  }
+
   async findById(id: string): Promise<TEntity | null> {
     const entityDocument = await this.entityRepo.findOneBy({ id: id as any });
 

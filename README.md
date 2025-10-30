@@ -2,17 +2,61 @@
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
-Nx monorepo with NestJS backend and React frontend.
+A multiplayer number guessing game built with NestJS backend and React frontend in an Nx monorepo.
+
+## 🎮 About the Game
+
+Guess Number is a multiplayer guessing game where:
+- Server generates a random number between 1-100 (configurable)
+- Multiple players compete to guess the same number
+- Server responds with hints: `HIGHER`, `LOWER`, or `CORRECT`
+- Players have unlimited attempts
+- First player to guess correctly wins the game
+- Statistics tracked: attempts count, win/loss status, timestamps
+
+## 🏗️ Architecture
+
+### Backend - CQRS with Domain-Driven Design
+
+The API follows **CQRS (Command Query Responsibility Segregation)** pattern with **Domain-Driven Design**:
+
+**Key Layers:**
+- **Domain Layer**: Pure domain entities with business logic
+- **Application Layer**: Commands (writes) and Queries (reads)
+- **Infrastructure Layer**: Database schemas, repositories, factories
+
+**Modules:**
+- **Users Module**: User management with CQRS pattern
+- **Game Session Module**: Game logic, player participation, leaderboards
+
+**Features:**
+- Generic repository pattern with Read/Write separation
+- Domain events with event handlers
+- TypeORM with PostgreSQL
+- Swagger API documentation
+- Full validation with class-validator
+
+### Database
+
+- **PostgreSQL** with TypeORM
+- **Auto-sync** enabled in development
+- **Enums** for status tracking (GameSessionStatus, UserGameSessionStatus, GuessResult)
+- **UUIDs** generated in application layer (DDD principle)
 
 ## Project Structure
 
 ```
 guess-number/
 ├── apps/
-│   ├── api/          # NestJS backend
-│   ├── api-e2e/      # API E2E tests
-│   ├── client/       # React frontend (Vite)
-│   └── client-e2e/   # Frontend E2E tests (Playwright)
+│   ├── api/              # NestJS backend
+│   │   └── src/
+│   │       ├── users/            # Users module (CQRS)
+│   │       ├── game-session/     # Game session module (CQRS)
+│   │       └── database/         # Generic repository base
+│   ├── api-e2e/          # API E2E tests
+│   ├── client/           # React frontend (Vite)
+│   └── client-e2e/       # Frontend E2E tests (Playwright)
+└── CLAUDE.md             # Project guidelines for Claude Code
 ```
 
 ## Quick Start
@@ -123,16 +167,67 @@ npx nx run-many --target=build --all
 node dist/apps/api/main.js
 ```
 
+## 🎯 API Endpoints
+
+### Game Session Endpoints
+
+- `POST /api/game-sessions` - Create a new game session
+- `GET /api/game-sessions` - Get all game sessions
+- `GET /api/game-sessions/active` - Get the current active game
+- `GET /api/game-sessions/:id` - Get specific game session
+- `POST /api/game-sessions/:id/join` - Join a game session
+- `POST /api/game-sessions/:id/guess` - Make a guess
+- `GET /api/game-sessions/:id/leaderboard` - Get game leaderboard
+
+### User Endpoints
+
+- `POST /api/users` - Create a new user
+- `GET /api/users` - Get all users
+- `GET /api/users/:id` - Get user by ID
+
+**Swagger Documentation:** http://localhost:3000/api/docs
+
+## 🎲 How to Play
+
+1. **Create a game session:**
+   ```sh
+   curl -X POST http://localhost:3000/api/game-sessions
+   ```
+
+2. **Join the game:**
+   ```sh
+   curl -X POST http://localhost:3000/api/game-sessions/{id}/join \
+     -H "Content-Type: application/json" \
+     -d '{"userId": "your-user-id"}'
+   ```
+
+3. **Make guesses:**
+   ```sh
+   curl -X POST http://localhost:3000/api/game-sessions/{id}/guess \
+     -H "Content-Type: application/json" \
+     -d '{"userId": "your-user-id", "guess": 50}'
+   ```
+   Response: `{"result": "HIGHER", "attempts": 1, "gameCompleted": false}`
+
+4. **Check leaderboard:**
+   ```sh
+   curl http://localhost:3000/api/game-sessions/{id}/leaderboard
+   ```
+
 ### Run Tests
 
 **Test Backend (API):**
 ```sh
 npx nx test api
 ```
-Runs E2E tests for the NestJS API using Jest and Supertest. Tests include:
+Runs E2E tests for the NestJS API using Jest and Supertest. **42 tests** including:
+- Users module tests (20 tests)
+- Game session tests (21 tests)
+- Testing endpoint tests (1 test)
 - HTTP endpoint verification
 - Request/response validation
-- Full application context testing
+- Complete game workflow testing
+- Error handling (404, 400, 409)
 
 **Test Backend with Coverage:**
 ```sh
@@ -183,12 +278,28 @@ This generates TypeScript types and hooks in `apps/client/src/store/api.ts` base
 
 **Note:** Make sure the backend is running before generating the API client.
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-- **Backend:** NestJS, TypeScript, Webpack, Swagger, class-validator
-- **Frontend:** React 19, TypeScript, Vite, Redux Toolkit, RTK Query
+### Backend
+- **Framework:** NestJS 11
+- **Architecture:** CQRS + DDD (@nestjs/cqrs)
+- **Database:** PostgreSQL + TypeORM
+- **Validation:** class-validator
+- **Documentation:** Swagger/OpenAPI
+- **Build:** Webpack
+
+### Frontend
+- **Framework:** React 19
+- **State Management:** Redux Toolkit
+- **API Client:** RTK Query (auto-generated)
+- **Build Tool:** Vite
+- **Dev Server:** Fast HMR
+
+### Development
 - **Monorepo:** Nx 22
-- **Testing:** Jest, Playwright
+- **Testing:** Jest + Supertest (42 E2E tests)
+- **Docker:** PostgreSQL + optional API container
+- **Language:** TypeScript
 
 ---
 

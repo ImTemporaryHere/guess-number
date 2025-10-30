@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { TestingModule } from './testing/testing.module';
 import { DatabaseModule } from './database/database.module';
 import { UsersModule } from './users/users.module';
+import { GameSessionModule } from './game-session/game-session.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { UsersModule } from './users/users.module';
     DatabaseModule,
     TestingModule,
     UsersModule,
+    GameSessionModule,
   ],
   controllers: [],
   providers: [],
