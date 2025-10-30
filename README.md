@@ -48,6 +48,31 @@ npx nx run-many --target=serve --projects=api,client --parallel
 ```
 This command starts both backend and frontend simultaneously in watch mode.
 
+### Run Applications in Production Mode
+
+Run the applications with production builds and without hot reload:
+
+**Start Backend (Production Mode):**
+```sh
+npx nx serve api --configuration=production
+```
+- Uses production build with optimizations
+- No hot reload
+- Minified code
+
+**Start Frontend (Production Mode):**
+```sh
+npx nx preview client
+```
+- Builds and serves the production bundle
+- No hot reload or HMR
+- Optimized and minified
+
+**Run Both Apps in Production Mode:**
+```sh
+npx nx serve api --configuration=production & npx nx preview client
+```
+
 ### Build Applications for Production
 
 **Build Backend:**
