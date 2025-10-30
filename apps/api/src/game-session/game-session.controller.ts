@@ -1,11 +1,14 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import {
   ApiTags,
   ApiOperation,
   ApiResponse,
   ApiParam,
   ApiBody,
+  ApiBearerAuth,
 } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { CurrentUser, CurrentUserData } from '../auth/decorators/current-user.decorator';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CreateGameSessionCommand } from './commands/create-game-session/create-game-session.command';
 import { JoinGameSessionCommand } from './commands/join-game-session/join-game-session.command';
@@ -99,13 +102,14 @@ export class GameSessionController {
   }
 
   @Post(':id/join')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Join a game session' })
   @ApiParam({
     name: 'id',
     description: 'Game Session ID',
     type: String,
   })
-  @ApiBody({ type: JoinGameSessionRequestDto })
   @ApiResponse({
     status: 201,
     description: 'Successfully joined game session',
@@ -120,14 +124,15 @@ export class GameSessionController {
     },
   })
   @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 404, description: 'Game session not found' })
   @ApiResponse({ status: 409, description: 'User already joined' })
   async joinGameSession(
     @Param('id') gameSessionId: string,
-    @Body() requestDto: JoinGameSessionRequestDto
+    @CurrentUser() user: CurrentUserData
   ): Promise<{ id: string }> {
     const fullDto: JoinGameSessionCommandDto = {
-      userId: requestDto.userId,
+      userId: user.userId,
       gameSessionId,
     };
 
@@ -138,6 +143,8 @@ export class GameSessionController {
   }
 
   @Post(':id/guess')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Make a guess in the game session' })
   @ApiParam({
     name: 'id',
@@ -151,13 +158,15 @@ export class GameSessionController {
     type: MakeGuessResultDto,
   })
   @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 404, description: 'Game session not found' })
   async makeGuess(
     @Param('id') gameSessionId: string,
-    @Body() requestDto: MakeGuessRequestDto
+    @Body() requestDto: MakeGuessRequestDto,
+    @CurrentUser() user: CurrentUserData
   ): Promise<MakeGuessResultDto> {
     const fullDto: MakeGuessCommandDto = {
-      userId: requestDto.userId,
+      userId: user.userId,
       guess: requestDto.guess,
       gameSessionId,
     };

@@ -5,6 +5,7 @@ import { TestingModule } from './testing/testing.module';
 import { DatabaseModule } from './database/database.module';
 import { UsersModule } from './users/users.module';
 import { GameSessionModule } from './game-session/game-session.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { GameSessionModule } from './game-session/game-session.module';
       envFilePath: '.env',
     }),
     DatabaseModule,
+    AuthModule,
     TestingModule,
     UsersModule,
     GameSessionModule,

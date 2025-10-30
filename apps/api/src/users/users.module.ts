@@ -11,9 +11,14 @@ import { CreateUserHandler } from './commands/create-user/create-user.handler';
 import { GetUserHandler } from './queries/get-user.handler';
 import { UsersHandler } from './queries/users.handler';
 import { UserFactory } from './user.factory';
+import { GameSessionModule } from '../game-session/game-session.module';
 
 @Module({
-  imports: [CqrsModule, TypeOrmModule.forFeature([UserSchema])],
+  imports: [
+    CqrsModule,
+    TypeOrmModule.forFeature([UserSchema]),
+    GameSessionModule,
+  ],
   controllers: [UsersController],
   providers: [
     UserWriteRepository,

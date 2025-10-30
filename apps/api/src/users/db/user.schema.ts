@@ -6,6 +6,6 @@ export class UserSchema extends IdentifiableEntitySchema {
   @Column()
   name: string;
 
-  @Column()
+  @Column({ unique: true })
   email: string;
 }

@@ -37,6 +37,16 @@ export class JoinGameSessionHandler
       throw new BadRequestException('Game session is not active');
     }
 
+    // Check if user is already in any active game session
+    const activeUserGameSession =
+      await this.userGameSessionReadRepository.findActiveByUserId(userId);
+
+    if (activeUserGameSession) {
+      throw new ConflictException(
+        'User is already in an active game session'
+      );
+    }
+
     // Check if user already joined this game session
     const existingUserGameSession =
       await this.userGameSessionReadRepository.findByUserAndGameSession(

@@ -64,7 +64,7 @@ guess-number/
 ### Install Dependencies
 
 ```sh
-npm install
+npm ci
 ```
 
 ### Docker Setup

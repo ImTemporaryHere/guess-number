@@ -17,7 +17,7 @@ import { allEntities } from './all-entities';
         database: configService.get<string>('DB_DATABASE', 'guess_number'),
         entities: allEntities,
         synchronize: configService.get<string>('NODE_ENV') !== 'production',
-        logging: configService.get<string>('NODE_ENV') !== 'production',
+        logging: false,
       }),
     }),
   ],

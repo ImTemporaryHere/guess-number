@@ -1,15 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsUUID, IsInt, Min, Max, IsNotEmpty } from 'class-validator';
+import { IsInt, Min, Max, IsNotEmpty } from 'class-validator';
 
 export class MakeGuessRequestDto {
-  @ApiProperty({
-    description: 'The ID of the user making the guess',
-    example: '123e4567-e89b-12d3-a456-426614174000',
-  })
-  @IsNotEmpty()
-  @IsUUID()
-  userId: string;
-
   @ApiProperty({
     description: 'The number the user is guessing',
     example: 50,

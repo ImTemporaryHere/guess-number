@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -43,9 +41,8 @@ services:
       NX_DAEMON: 'false'
       NX_SKIP_NX_CACHE: 'true'
     volumes:
-      - ./:/app
-      - api-node-modules:/app/node_modules
-      - nx-cache:/app/.nx
+      - .:/app
+      - /app/node_modules
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,8 +52,6 @@ services:
 
 volumes:
   postgres_data:
-  api-node-modules:
-  nx-cache:
 
 networks:
   guess-number-network:

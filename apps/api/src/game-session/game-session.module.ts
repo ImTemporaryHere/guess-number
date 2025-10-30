@@ -67,5 +67,6 @@ const QueryHandlers = [
     ...CommandHandlers,
     ...QueryHandlers,
   ],
+  exports: [UserGameSessionReadRepository],
 })
 export class GameSessionModule {}

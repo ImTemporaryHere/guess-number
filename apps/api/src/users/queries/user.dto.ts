@@ -20,4 +20,10 @@ export class UserDto implements UserSchema {
     format: 'uuid',
   })
   id: string;
+
+  @ApiProperty({
+    description: 'Whether the user is currently in an active game session',
+    example: false,
+  })
+  isInGame: boolean;
 }

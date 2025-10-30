@@ -1,12 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsUUID, IsNotEmpty } from 'class-validator';
-
+// This DTO is now empty - userId comes from JWT token
 export class JoinGameSessionRequestDto {
-  @ApiProperty({
-    description: 'The ID of the user joining the game session',
-    example: '123e4567-e89b-12d3-a456-426614174000',
-  })
-  @IsNotEmpty()
-  @IsUUID()
-  userId: string;
+  // Empty - userId extracted from authenticated user
 }
