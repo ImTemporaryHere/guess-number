@@ -6,7 +6,11 @@ export class UserSchemaFactory
   implements EntitySchemaFactory<UserSchema, User>
 {
   create(entity: User) {
-    return { email: entity.getEmail(), name: entity.getName() };
+    return {
+      id: entity.getId(),
+      email: entity.getEmail(),
+      name: entity.getName(),
+    };
   }
 
   createFromSchema(entitySchema: UserSchema): User | null {

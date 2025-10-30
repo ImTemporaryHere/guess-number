@@ -23,6 +23,31 @@ guess-number/
 npm install
 ```
 
+### Docker Setup
+
+**Recommended Development (Hot Reload Working):**
+```sh
+# Start PostgreSQL in Docker
+docker-compose -f docker-compose.dev.yml up -d
+
+# Run API locally (hot reload works!)
+npx nx serve api
+```
+
+**Alternative: Full Docker Stack (No Hot Reload):**
+```sh
+# Run both PostgreSQL and API in Docker
+docker-compose up -d
+
+# View logs
+docker-compose logs -f api
+
+# Stop containers
+docker-compose down
+```
+
+**Note:** Hot reload doesn't work properly in Docker on Windows. Use the recommended setup above for the best development experience.
+
 ### Run Applications in Development Mode
 
 **Start Backend (NestJS):**

@@ -7,6 +7,6 @@ export class UserCreatedHandler implements IEventHandler<UserCreatedEvent> {
   private readonly logger = new Logger(UserCreatedHandler.name);
 
   async handle({ userId }: UserCreatedEvent): Promise<void> {
-    this.logger.log(`User  created with ID: ${userId}`);
+    this.logger.log(`User - created with ID: ${userId}`);
   }
 }

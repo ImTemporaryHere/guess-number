@@ -9,6 +9,10 @@ module.exports = {
       devtoolModuleFilenameTemplate: '[absolute-resource-path]',
     }),
   },
+  watchOptions: {
+    poll: 1000, // Poll every 1000ms (1 second)
+    ignored: /node_modules/,
+  },
   plugins: [
     new NxAppWebpackPlugin({
       target: 'node',

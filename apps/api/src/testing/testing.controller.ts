@@ -9,7 +9,7 @@ export class TestingController {
   constructor(private readonly testingService: TestingService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Test backend connection' })
+  @ApiOperation({ summary: 'Test backend connection - LOCAL HOT RELOAD WORKS!' })
   @ApiOkResponse({
     description: 'Returns a test message',
     type: TestingResponseDto,

@@ -1,6 +1,7 @@
 import { IdentifiableEntitySchema } from '../../database/identifiable-entity.schema';
-import { Column } from 'typeorm';
+import { Column, Entity } from 'typeorm';
 
+@Entity('users')
 export class UserSchema extends IdentifiableEntitySchema {
   @Column()
   name: string;

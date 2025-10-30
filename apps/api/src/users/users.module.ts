@@ -4,15 +4,25 @@ import { UserEventHandlers } from './events';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserSchema } from './db/user.schema';
 import { UserWriteRepository } from './db/user-write.repository';
+import { UserReadRepository } from './db/user-read.repository';
 import { UserSchemaFactory } from './db/user.schema-factory';
+import { UsersController } from './users.controller';
+import { CreateUserHandler } from './commands/create-user/create-user.handler';
+import { GetUserHandler } from './queries/get-user.handler';
+import { UsersHandler } from './queries/users.handler';
+import { UserFactory } from './user.factory';
 
 @Module({
   imports: [CqrsModule, TypeOrmModule.forFeature([UserSchema])],
-
+  controllers: [UsersController],
   providers: [
     UserWriteRepository,
-    UserWriteRepository,
+    UserReadRepository,
     UserSchemaFactory,
+    UserFactory,
+    CreateUserHandler,
+    GetUserHandler,
+    UsersHandler,
     ...UserEventHandlers,
   ],
 })

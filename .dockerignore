@@ -1,0 +1,76 @@
+# Dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+package-lock.json.bak
+yarn.lock
+
+# Build output
+dist
+tmp
+out-tsc
+build
+
+# Generated files
+apps/client/src/generated
+
+# IDE
+.idea
+.vscode
+*.sublime-workspace
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Environment files
+.env.local
+
+# Nx cache
+.nx/cache
+.nx/workspace-data
+
+# Test coverage
+coverage
+*.lcov
+.nyc_output
+
+# Test results
+test-results
+playwright-report
+e2e-results
+
+# Logs
+logs
+*.log
+lerna-debug.log*
+pnpm-debug.log*
+
+# Misc
+*.md
+!README.md
+.editorconfig
+.prettierrc
+.eslintrc*
+*.swp
+*.swo
+*~
+
+# Docker files (avoid recursion)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Documentation
+.claude/
+.cursor/
+.github/

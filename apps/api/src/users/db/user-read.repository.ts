@@ -14,4 +14,12 @@ export class UserReadRepository {
   async findOneById(id: string): Promise<UserDto> {
     return this.customersRepository.findOneBy({ id: id });
   }
+
+  async findById(id: string): Promise<UserDto> {
+    return this.customersRepository.findOneBy({ id: id });
+  }
+
+  async findAll(): Promise<UserDto[]> {
+    return this.customersRepository.find();
+  }
 }
